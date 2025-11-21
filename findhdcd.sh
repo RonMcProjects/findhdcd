@@ -8,7 +8,11 @@ else
     fileext="m4a"
 fi
 
-mapfile -t dirs < <(find . -type d)
+dirs=()
+while IFS= read -r dir; do
+    dirs+=("$dir")
+done < <(find . -type d)
+
 for i in "${dirs[@]}"; do
     # Get the first filename of the directory.
     filename=$(ls -1 "${i}"/*.${fileext} 2> /dev/null | head -1)
