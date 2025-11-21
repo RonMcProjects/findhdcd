@@ -1,9 +1,16 @@
 #!/bin/bash
-
 # Start the search at the root directory of the music files.
+
+# Check for file extension argument, use m4a by default
+if [ "$1" != "" ]; then
+    fileext="$1"
+else
+    fileext="m4a"
+fi
+
 find . -type d | while read i; do
     # Get the first filename of the directory.
-    filename=`ls "$i"/*.m4a 2> /dev/null | head -1`
+    filename=`ls "$i"/*.${fileext} 2> /dev/null | head -1`
     # If there's a music file there:
     if [ "$filename" != "" ]; then
         # Check for hdcd encoding.
