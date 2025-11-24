@@ -8,6 +8,8 @@ else
     fileext="m4a"
 fi
 
+enabledstr="peak_extend: enabled"
+
 dirs=()
 while IFS= read -r dir; do
     dirs+=("$dir")
@@ -22,7 +24,12 @@ for i in "${dirs[@]}"; do
         found=$(ffmpeg -i "${filename}" -af hdcd -c:a pcm_s24le -f null - 2>&1 | grep HDCD.detected..yes)
         if [ "${found}" != "" ]; then
             # Print the name of the first file in the directory if hdcd encoded.
-            echo "${filename}"
+            echo -n "${filename} "
+            if [[ "${found}" == *"${enabledstr}"* ]]; then
+                echo -e "\\033[1m${enabledstr}\\033[0m"
+            else
+                echo
+            fi
         fi
     fi
 done
